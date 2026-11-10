@@ -7,7 +7,7 @@
             "avatar": "Récupère l'avatar d'un utilisateur",
             "base64": "Encode/Décode un texte en Base64",
             "count": "Combien de fois chaque commande a été utilisée",
-            "bird": "Lance les dés",
+            "bird": "Image d'oiseau aléatoire",
             "cat": "Image de chat aléatoire",
             "donate": "Découvrez comment vous pouvez soutenir le développement d'esmBot",
             "emote": "Récupère l'image d'un émoji",
@@ -91,7 +91,8 @@
             "tags": "La commande de tags principale. Pour plus d'informations : https://esmbot.net/help.html",
             "mediareload": "Tente de se reconnecter à tous les serveurs de traitement de médias",
             "mediastats": "Obtiens des statistiques sur les serveurs médias",
-            "rotate": "Tourne une image"
+            "rotate": "Tourne une image",
+            "jumble": "Mélange une séquence d'images"
         },
         "flagNames": {
             "8ball": {
@@ -313,6 +314,12 @@
             },
             "globe": {
                 "snow": "neige"
+            },
+            "jumble": {
+                "groupsize": "taillegroupe"
+            },
+            "rotate": {
+                "angle": "angle"
             }
         },
         "flags": {
@@ -531,6 +538,12 @@
             },
             "globe": {
                 "snow": "Change le globe en une boule de neige"
+            },
+            "jumble": {
+                "groupsize": "Défini le nombre d'images à grouper ensemble pendant le mélange (par défaut : 3)"
+            },
+            "rotate": {
+                "angle": "Défini l'angle de rotation"
             }
         },
         "names": {
@@ -558,7 +571,7 @@
             "prefix": "préfix",
             "raw": "brute",
             "reload": "recharger",
-            "snowflake": "flocon de neige",
+            "snowflake": "snowflake",
             "stats": "statistique",
             "sticker": "sticker",
             "youtube": "youtube",
@@ -621,7 +634,9 @@
             "hue": "teinte",
             "fade": "fondre",
             "8ball": "8ball",
-            "slide": "glisser"
+            "slide": "glisser",
+            "jumble": "mélanger",
+            "rotate": "pivoter"
         },
         "noImage": {
             "watermark 9gag": "Vous devez fournir une image/GIF pour ajouter un filigrane 9GAG !",
@@ -687,7 +702,9 @@
             "fade": "Vous devez fournir une image/GIF pour faire apparaître progressivement !",
             "hue": "Vous devez fournir une image/GIF à teinter !",
             "watermark powerdirector": "Vous devez fournir une image/GIF pour ajouter un filigrane PowerDirector !",
-            "slide": "Vous devez fournir une image/GIF à glisser !"
+            "slide": "Vous devez fournir une image/GIF à glisser !",
+            "jumble": "Vous devez fournir une image/GIF à mélanger !",
+            "rotate": "Vous devez fournir une image/GIF à faire pivoter !"
         },
         "noParam": {
             "homebrew": "Vous devez fournir du texte pour créer un montage Homebrew Channel !",
@@ -763,7 +780,7 @@
                 "alreadyDisabled": "Cette commande est déjà désactivée !",
                 "cannotDisable": "Vous ne pouvez pas désactiver cette commande !",
                 "disabled": "La commande `{{command}}` a été désactivée. Pour la réactiver, il suffit de lancer `{{prefix}}command enable {{command}}`.",
-                "invalid": "Ce n'est pas une option valide !",
+                "invalid": "Vous devez spécifier si vous voulez activer/désactiver une commande !",
                 "invalidCmd": "Ce n'est pas une commande !",
                 "notDisabled": "Cette commande n'est pas désactivée !",
                 "noInput": "Vous devez indiquer quelle commande activer/désactiver !",
@@ -799,8 +816,9 @@
                 "landed": "Le dé est tombé sur {{number}}."
             },
             "donate": {
-                "support": "Vous aimez esmBot ? Envisagez de soutenir le développeur sur Patreon pour aider à le maintenir en ligne !",
-                "thanks": "Merci aux suivants patrons pour leur soutien :"
+                "support": "Envisagez de soutenir le développeur sur Patreon pour aider à le maintenir en ligne !",
+                "thanks": "Merci aux suivants patrons pour leur soutien :",
+                "like": "Vous aimez esmBot ?"
             },
             "emote": {
                 "noInput": "Je n'ai pas trouvé d'émoticône dans ce message !",
@@ -827,14 +845,17 @@
             "image": {
                 "noInput": "Vous devez fournir quelque chose à rechercher !",
                 "noResults": "Je n'ai pas pu trouver de résultat !",
-                "results": "Résultats de recherche"
+                "results": "Résultats de recherche",
+                "noEngines": "Il n'y a pas de moteur de recherche configuré sur cette instance d'esmBot !"
             },
             "mediareload": {
                 "connected": "Connecté au(x) serveur(s) média {{length}} avec succès.",
                 "owner": "Seul le propriétaire du robot peut recharger les serveurs média !"
             },
             "mediastats": {
-                "server": "Serveur {{num}}"
+                "server": "Serveur {{num}}",
+                "connected": "Le bot est actuellement connecté à {{length}} serveurs multimédias.",
+                "runningJobs": "Tâches en cours : {{count}}"
             },
             "lengthen": {
                 "noInput": "Vous devez fournir un court URL à raccourcir !",
@@ -919,14 +940,23 @@
                 "seeked": "Piste recherchés à {{seconds}} seconde(s)."
             },
             "shuffle": {
-                "notHost": "Seul l'hôte de la session vocale acuelle peut mélanger la musique !"
+                "notHost": "Seul l'hôte de la session vocale actuelle peut mélanger la musique !",
+                "notShuffling": "Le lecteur n’est plus en lecture aléatoire.",
+                "nowShuffling": "Le lecteur est maintenant en lecture aléatoire."
             },
             "skip": {
                 "alreadyVoted": "Vous aves déjà voté pour passer !",
-                "skipped": "La musique en cours a été passée."
+                "skipped": "La musique en cours a été passée.",
+                "voted": "A voté pour sauter la musique en cours ({{count}}/{{max}} personnes ont voté)."
             },
             "snowflake": {
                 "invalid": "Ce n'est pas un flocon de neige valide !"
+            },
+            "qr": {
+                "invalid": "Vous devez spécifier si vous voulez créer ou lire un QR code !"
+            },
+            "raw": {
+                "noInput": "Vous devez fournir une image/GIF pour obtenir son URL !"
             }
         }
     },
