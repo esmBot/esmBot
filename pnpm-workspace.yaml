@@ -5,3 +5,5 @@ ignoredOptionalDependencies:
   - "@discordjs/voice"
 onlyBuiltDependencies:
   - bufferutil
+overrides:
+  "tar": "^7.5.24"

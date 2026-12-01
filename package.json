@@ -69,14 +69,14 @@
     "postgres": "^3.4.9",
     "shoukaku": "^4.3.0",
     "winston": "^3.19.0",
-    "ws": "^8.22.1"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@types/node": "22",
     "@types/ws": "^8.18.2",
     "cmake-js": "^8.0.0",
-    "oxfmt": "^0.77.0",
-    "oxlint": "^1.92.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "typescript": "^7.0.2"
   },
   "engines": {
