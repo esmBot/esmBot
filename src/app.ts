@@ -5,9 +5,9 @@ const runtimeInfo = detectRuntime();
 
 if (runtimeInfo.type === "node" && runtimeInfo.version) {
   const [major, minor] = runtimeInfo.version.split(".").map(Number);
-  if (major < 22 || (major === 22 && minor < 13) || (major === 23 && minor < 4)) {
+  if (major < 22 || (major === 22 && minor < 18) || (major === 23 && minor < 8)) {
     console.error(`You are currently running Node.js version ${runtimeInfo.version.split}.
-esmBot requires Node.js version 22.13.0/23.4.0 or above.
+esmBot requires Node.js version 22.18.0/23.8.0 or above.
 Please refer to step 2 of the setup guide: https://docs.esmbot.net/setup/#2-install-nodejs`);
     process.exit(1);
   }

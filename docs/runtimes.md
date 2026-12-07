@@ -8,7 +8,7 @@ esmBot is developed using Node.js modules and APIs, and officially supports both
 
 ## Setup
 
-esmBot requires Node.js 22.13.0/23.4.0 or Deno 2.3 minimum to run.
+esmBot requires Node.js 22.18.0/23.8.0 or Deno 2.3 minimum to run.
 
 To set up the bot for usage with Deno, follow the [setup guide](https://docs.esmbot.net/setup) as usual. However, depending on which runtime you choose, the launch command will be different:
 
