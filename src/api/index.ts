@@ -198,7 +198,9 @@ wss.on("connection", (ws, request) => {
         return;
       }
       if (job.error) {
-        job.verifyEvent.emit("error", job.error);
+        if (job.verifyEvent.listeners("error").length !== 0) {
+          job.verifyEvent.emit("error", job.error);
+        }
         jobs.delete(id);
         const errorResponse = Buffer.concat([Buffer.from([Rerror]), tag, Buffer.from(job.error)]);
         ws.send(errorResponse);
