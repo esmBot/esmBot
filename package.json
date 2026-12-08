@@ -65,7 +65,7 @@
     "file-type": "^22.3.0",
     "ipaddr.js": "^2.5.0",
     "node-addon-api": "^8.9.2",
-    "oceanic.js": "1.15.0",
+    "oceanic.js": "1.16.0",
     "postgres": "^3.4.9",
     "shoukaku": "^4.3.0",
     "winston": "^3.19.0",

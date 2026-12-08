@@ -24,8 +24,8 @@ importers:
         specifier: ^8.9.2
         version: 8.9.2
       oceanic.js:
-        specifier: 1.15.0
-        version: 1.15.0(bufferutil@4.2.0)
+        specifier: 1.16.0
+        version: 1.16.0(bufferutil@4.2.0)
       postgres:
         specifier: ^3.4.9
         version: 3.4.9
@@ -612,12 +612,12 @@ packages:
     resolution: {integrity: sha512-LA4ZjwlnUblHVgq0oBF3Jl/6h/Nvs5fzBLwdEF4nuxnFdsfajde4WfxtJr3CaiH+F6ewcIB/q4jQ4UzPyid+CQ==}
     hasBin: true
 
-  oceanic.js@1.15.0:
-    resolution: {integrity: sha512-RV1ezHnMzxDxGCkzKpbhHxYOWo6ZHOjTFYOXhxCyIU1mI3Xj01NT+djwJkOiUCekd8k9ciFnpKRs7ckXuLbzwg==}
-    engines: {node: '>=18.13.0'}
+  oceanic.js@1.16.0:
+    resolution: {integrity: sha512-zzSBkh7yKebV0FRMJMplF7fMHZSGnGlvJnxk2R1dMVvC9jS538zckoBPqfdZy0EmegiMy4AOELrqS7ovVRyGcA==}
+    engines: {node: '>=22.15.0'}
     peerDependencies:
       erlpack: ^0.1.4
-      pako: ^2.1.0
+      pako: ^3.0.0
       zlib-sync: ^0.1.10
       zstd-napi: ^0.0.12
     peerDependenciesMeta:
@@ -739,8 +739,8 @@ packages:
     resolution: {integrity: sha512-aZbgViZrg1QNcG+LULa7nhZpJTZSLm/mXnHXnbAbjmN5aSa0y7V+wvv6+4WaBtpISJzThKy+PIPxc1Nq1EJ9mg==}
     engines: {node: '>= 14.0.0'}
 
-  tslib@2.8.1:
-    resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
+  tslib@2.9.1:
+    resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
   typescript@7.0.2:
     resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
@@ -1176,10 +1176,10 @@ snapshots:
 
   node-gyp-build@4.8.4: {}
 
-  oceanic.js@1.15.0(bufferutil@4.2.0):
+  oceanic.js@1.16.0(bufferutil@4.2.0):
     dependencies:
-      tslib: 2.8.1
-      ws: 8.22.1(bufferutil@4.2.0)
+      tslib: 2.9.1
+      ws: 8.23.1(bufferutil@4.2.0)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -1310,7 +1310,7 @@ snapshots:
 
   triple-beam@1.4.1: {}
 
-  tslib@2.8.1: {}
+  tslib@2.9.1: {}
 
   typescript@7.0.2:
     optionalDependencies:
