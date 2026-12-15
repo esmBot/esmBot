@@ -96,7 +96,7 @@ Choose the OS you're using below for installation instructions.
 
 ### 2. Install Node.js.
 
-Node.js is the runtime that esmBot is built on top of. The bot requires version 22.18.0 (or 23.8.0) or above to run.
+Node.js is the runtime that esmBot is built on top of. The bot requires version 22.22.2, 24.15.0, or 26.0.0 and above to build and run.
 
 We suggest using nvm to manage your Node.js install. Run the following command to install it:
 
