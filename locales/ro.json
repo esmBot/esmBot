@@ -85,7 +85,11 @@
             "raw": "Obține o adresă URL pentru o imagine (util pentru salvarea GIF-urilor de pe site-uri ca Tenor)",
             "snapchat": "Adaugă un titlu în stil Snapchat la o imagine",
             "wide": "Întinde o imagine la 19x lățimea ei",
-            "reverse": "Redă o secvență de imagini în ordine inversă"
+            "reverse": "Redă o secvență de imagini în ordine inversă",
+            "mediareload": "Încearcă să se reconecteze la toate serverele de procesare media disponibile",
+            "mediastats": "Preia câteva statistice despre serverele media",
+            "rotate": "Rotește o imagine",
+            "slide": "Glisează o imagine într-o direcție"
         },
         "flagNames": {
             "dice": {
@@ -130,7 +134,8 @@
                 "emoji": "emoji"
             },
             "eval": {
-                "code": "cod"
+                "code": "cod",
+                "broadcast": "difuzează"
             },
             "help": {
                 "command": "comandă"
@@ -277,6 +282,37 @@
             },
             "music seek": {
                 "position": "poziție"
+            },
+            "fade": {
+                "alpha": "alfa"
+            },
+            "globe": {
+                "snow": "zăpadă"
+            },
+            "jumble": {
+                "groupsize": "mărimea grupului"
+            },
+            "rotate": {
+                "angle": "unghi"
+            },
+            "slide": {
+                "reverse": "invers",
+                "vertical": "vertical"
+            },
+            "tags role": {
+                "add": "adaugă",
+                "list": "listă",
+                "remove": "elimină"
+            },
+            "tags role add": {
+                "role": "rol"
+            },
+            "tags role remove": {
+                "role": "rol"
+            },
+            "qr": {
+                "create": "crează",
+                "read": "citește"
             }
         },
         "noParam": {
@@ -430,7 +466,7 @@
                 "font": "Specifică fontul pe care vrei să îl folosești (implicit: times)"
             },
             "slow": {
-                "multiplier": "Setează multiplicatorul de viteză (implicit: 2)"
+                "multiplier": "Setează multiplicatorul de viteză (implicit: 2.0)"
             },
             "snapchat": {
                 "position": "Setează poziția titlului ca un număr zecimal (0.0 este sus, 1.0 este jos, implicit este 0.565)"
@@ -442,7 +478,7 @@
                 "scale": "Multiplicator pentru dimensiune (0.01 este cel mai mic, 1.0 este cel mai mare, implicit este 0.2)"
             },
             "speed": {
-                "multiplier": "Setează multiplicatorul de viteză (implicit: 2)"
+                "multiplier": "Setează multiplicatorul de viteză (implicit: 2.0)"
             },
             "uncanny": {
                 "font": "Specifică fontul pe care vrei să-l folosești (implicit: helvetica)",
@@ -458,7 +494,8 @@
                 "ifunny": "Adaugă filigranul iFunny la o imagine",
                 "kinemaster": "Adaugă filigranul KineMaster la o imagine",
                 "memecenter": "Adaugă filigranul MemeCenter la o imagine",
-                "shutterstock": "Adaugă filigranul Shutterstock la o imagine"
+                "shutterstock": "Adaugă filigranul Shutterstock la o imagine",
+                "powerdirector": "Adaugă filigranul PowerDirector într-o imagine"
             },
             "music": {
                 "host": "Obține sau schimbă gazda sesiunii vocale curente",
@@ -493,7 +530,8 @@
                 "get": "Obține o etichetă",
                 "list": "Listează fiecare etichetă de pe acest server",
                 "owner": "Obține proprietarul unei etichete",
-                "random": "Obține o etichetă aleatorie"
+                "random": "Obține o etichetă aleatorie",
+                "role": "Gestionează permisiunile de roluri pentru etichete"
             },
             "tags add": {
                 "name": "Numele etichetei",
@@ -513,7 +551,8 @@
                 "name": "Numele etichetei"
             },
             "eval": {
-                "code": "Codul de executat"
+                "code": "Codul de executat",
+                "broadcast": "Execută pe toate procesele (numai folosește dacă știi ce faci!)"
             },
             "image": {
                 "query": "Interogarea pe care vrei să o cauți"
@@ -530,6 +569,30 @@
             "qr": {
                 "create": "Generează un cod QR",
                 "read": "Citește un cod QR"
+            },
+            "globe": {
+                "snow": "Transformă globul într-un glob de zăpadă"
+            },
+            "jumble": {
+                "groupsize": "Setează cantitatea de cadre să grupeze împreună când se amestecă (implicit: 3)"
+            },
+            "rotate": {
+                "angle": "Setează unghiul de rotație"
+            },
+            "slide": {
+                "reverse": "Schimbă direcția pe care imaginea glisează",
+                "vertical": "Glisează imaginea vertical"
+            },
+            "tags role": {
+                "add": "Permite un rol să gestioneze etichetele",
+                "list": "Listează rolurile care sunt capabili de a gestiona etichetele",
+                "remove": "Elimină un rol din lista de permisiuni"
+            },
+            "tags role add": {
+                "role": "Rolul de adăugat"
+            },
+            "tags role remove": {
+                "role": "Rolul de eliminat"
             }
         },
         "names": {
@@ -617,7 +680,10 @@
             "meme": "meme",
             "sepia": "sepia",
             "prefix": "prefix",
-            "haah": "haah"
+            "haah": "haah",
+            "jumble": "amestecă",
+            "rotate": "rotește",
+            "slide": "glisează"
         },
         "noImage": {
             "qr read": "Trebuie să furnizezi o imagine sau un GIF cu un cod QR pentru citire!",
@@ -679,7 +745,9 @@
             "watermark avs4you": "Trebuie să furnizezi o imagine sau un GIF pentru a adăuga filigranul avs4you!",
             "watermark deviantart": "Trebuie să furnizezi o imagine sau un GIF pentru a adăuga filigranul DeviantArt!",
             "squish": "Trebuie să furnizezi o imagine sau un GIF pentru a strânge!",
-            "invert": "Trebuie să furnizezi o imagine sau un GIF pentru a inversa!"
+            "invert": "Trebuie să furnizezi o imagine sau un GIF pentru a inversa!",
+            "fade": "Trebuie să atașați o imagine/GIF pentru a estompa!",
+            "hue": "Trebuie să atașați o imagine/GIF pentru a schimba nuanța!"
         }
     },
     "image": {
