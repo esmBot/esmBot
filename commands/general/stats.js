@@ -93,7 +93,7 @@ class StatsCommand extends Command {
               value: servers
                 ? servers.toString()
                 : this.getString("commands.responses.stats.processOnly", {
-                    params: { count: this.client.guilds.size.toString() },
+                    params: { count: this.client.guildShardMap.size.toString() },
                   }),
               inline: true,
             },
