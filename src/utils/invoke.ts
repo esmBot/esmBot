@@ -9,6 +9,11 @@ import { clean } from "./sanitize.ts";
 export async function invokeCommand(command: Command) {
   const args = command.interaction ? JSON.stringify(command.interaction.data.options.raw) : `"${command.content}"`;
   try {
+    if (command.database) {
+      void command.database
+        .addCount(command.interaction?.data.name ?? command.cmdName.split(" ")[0])
+        .catch((e) => logger.error(`Failed to add count to database: ${e}`));
+    }
     const startTime = Date.now();
     const result = await command.run();
     const tookLong = Date.now() - startTime >= 180000;
@@ -69,10 +74,6 @@ export async function invokeCommand(command: Command) {
       logger.error(
         `While attempting to send the previous error message, another error occurred: ${(err as Error).stack || err}`,
       );
-    }
-  } finally {
-    if (command.database) {
-      await command.database.addCount(command.interaction?.data.name ?? command.cmdName.split(" ")[0]);
     }
   }
 }
