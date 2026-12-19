@@ -20,11 +20,9 @@ export function clean(input: unknown, remove: string[] = [], skipEnv = false) {
   text = text.replaceAll("`", `\`${String.fromCharCode(8203)}`).replaceAll("@", `@${String.fromCharCode(8203)}`);
 
   if (!skipEnv) {
-    if (servers.length !== 0) {
-      for (const { server, auth } of servers) {
-        text = text.replaceAll(server, optionalReplace(server));
-        if (auth) text = text.replaceAll(auth, optionalReplace(auth));
-      }
+    for (const { server, auth } of servers) {
+      text = text.replaceAll(server, optionalReplace(server));
+      if (auth) text = text.replaceAll(auth, optionalReplace(auth));
     }
 
     for (const env of sensitiveVars) {
