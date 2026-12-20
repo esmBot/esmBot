@@ -1,5 +1,6 @@
 import { Buffer } from "node:buffer";
 import { setTimeout as setTimeoutPromise } from "node:timers/promises";
+import { deserializeError } from "serialize-error";
 import WSocket, { type Data, type ErrorEvent } from "ws";
 import logger from "./logger.ts";
 import { mimeToExt } from "./mime.ts";
@@ -108,7 +109,7 @@ class MediaConnection {
     }
     this.requests.delete(tag);
     if (op === Rerror) {
-      promise.reject(new Error(msg.subarray(3, msg.length).toString()));
+      promise.reject(deserializeError(JSON.parse(msg.subarray(3, msg.length).toString())));
       return;
     }
     if (op === Rsent) {

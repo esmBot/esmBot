@@ -3,6 +3,7 @@ import EventEmitter from "node:events";
 import { createServer } from "node:http";
 import process from "node:process";
 import { DiscordHTTPError, DiscordRESTError, type RawMessage } from "oceanic.js";
+import { serializeError } from "serialize-error";
 import type WSocket from "ws";
 import { WebSocketServer, type ErrorEvent } from "ws";
 import logger from "#utils/logger.js";
@@ -35,7 +36,7 @@ const error = (msg: string | Error | ErrorEvent, jobNum?: number) => {
 };
 
 interface VerifyEvents {
-  error: [err: string];
+  error: [err: Error];
   end: [tag: Buffer];
 }
 
@@ -44,7 +45,7 @@ interface Job {
   msg: MediaParams;
   verifyEvent: EventEmitter<VerifyEvents>;
   tag?: Buffer;
-  error?: string;
+  error?: Error;
   data?: Buffer;
   ext?: string;
   spoiler?: boolean;
@@ -92,6 +93,11 @@ const PASS = getEnv("PASS");
 const clientID = getEnv("CLIENT_ID");
 const discordBaseURL = getEnv("REST_PROXY") || "https://discord.com/api/v10";
 
+function errToBuf(err: unknown) {
+  const serialized = serializeError(err);
+  return Buffer.from(JSON.stringify(serialized));
+}
+
 /**
  * Accept a media job.
  */
@@ -112,12 +118,12 @@ async function acceptJob(id: bigint, sock: WSocket): Promise<void> {
     error(`Error on job ${id}: ${err}`, job.num);
     const newJob = jobs.get(id)!;
     if (!newJob.tag) {
-      newJob.error = err.message;
+      newJob.error = err;
       jobs.set(id, newJob);
       return;
     }
     jobs.delete(id);
-    sock.send(Buffer.concat([Buffer.from([Rerror]), newJob.tag, Buffer.from(err.message)]));
+    sock.send(Buffer.concat([Buffer.from([Rerror]), newJob.tag, errToBuf(err)]));
   }
 
   // Because malloc_trim can sometimes take longer than expected,
@@ -193,7 +199,7 @@ wss.on("connection", (ws, request) => {
       const id = msg.readBigUInt64LE(3);
       const job = jobs.get(id);
       if (!job) {
-        const errorResponse = Buffer.concat([Buffer.from([Rerror]), tag, Buffer.from("Invalid job ID")]);
+        const errorResponse = Buffer.concat([Buffer.from([Rerror]), tag, errToBuf(new Error("Invalid job ID"))]);
         ws.send(errorResponse);
         return;
       }
@@ -202,7 +208,7 @@ wss.on("connection", (ws, request) => {
           job.verifyEvent.emit("error", job.error);
         }
         jobs.delete(id);
-        const errorResponse = Buffer.concat([Buffer.from([Rerror]), tag, Buffer.from(job.error)]);
+        const errorResponse = Buffer.concat([Buffer.from([Rerror]), tag, errToBuf(job.error)]);
         ws.send(errorResponse);
         return;
       }

@@ -67,6 +67,7 @@
     "node-addon-api": "^8.9.2",
     "oceanic.js": "1.16.0",
     "postgres": "^3.4.9",
+    "serialize-error": "^13.1.0",
     "shoukaku": "^4.3.0",
     "winston": "^3.19.0",
     "ws": "^8.23.2"

@@ -36,7 +36,7 @@ A client sends _requests_ (T-messages) to a server, which subsequently _replies_
 [j] means JSON data that goes until the end of the message.
 `tag` is used to identify a request/response pair. `jid` is used to identify a job. `job` is a job object.
 
-- Rerror tag[2] error[s]
+- Rerror tag[2] error[j]
 - Tqueue tag[2] jid[8] job[j]
 - Rqueue tag[2]
 - Tcancel tag[2] jid[8]
