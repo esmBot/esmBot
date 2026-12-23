@@ -14,6 +14,7 @@ set(IMAGE_SOURCE_FILES natives/image/common.cc
   natives/image/caption2.cc
   natives/image/circle.cc
   natives/image/colors.cc
+  natives/image/convert.cc
   natives/image/crop.cc
   natives/image/deepfry.cc
   natives/image/distort.cc
@@ -43,7 +44,6 @@ set(IMAGE_SOURCE_FILES natives/image/common.cc
   natives/image/squish.cc
   natives/image/swirl.cc
   natives/image/tile.cc
-  natives/image/togif.cc
   natives/image/uncanny.cc
   natives/image/uncaption.cc
   natives/image/wall.cc

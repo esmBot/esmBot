@@ -10,6 +10,7 @@ namespace esmb::Image {
   declare_input_func(CaptionTwo);
   declare_input_func(Circle);
   declare_input_func(Colors);
+  declare_input_func(Convert);
   declare_input_func(Crop);
   declare_input_func(Deepfry);
   declare_input_func(Distort);
@@ -43,7 +44,6 @@ namespace esmb::Image {
   declare_input_func(Squish);
   declare_input_func(Swirl);
   declare_input_func(Tile);
-  declare_input_func(ToGif);
   declare_input_func(Uncanny);
   declare_input_func(Uncaption);
   declare_input_func(Wall);
@@ -63,6 +63,7 @@ namespace esmb::Image {
   declare_input_args(CaptionArgs);
   declare_input_args(CaptionTwoArgs);
   declare_input_args(ColorsArgs);
+  declare_input_args(ConvertArgs);
   declare_input_args(DistortArgs);
   declare_input_args(FadeArgs);
   declare_input_args(FlagArgs);
