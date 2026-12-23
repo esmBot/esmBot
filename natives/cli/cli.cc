@@ -256,8 +256,7 @@ int main(int argc, char *argv[]) {
     file.close();
   }
 
-  std::string outType =
-    GetArgumentWithFallback<bool>(args.flags, "togif", false) ? "gif" : out.extension().string().substr(1);
+  std::string outType = out.extension().string().substr(1);
 
   esmb_media_init();
   esmb_media_result *result =
