@@ -10,7 +10,7 @@ FunctionArgs esmb::Image::ConvertArgs = {
 };
 
 CmdOutput esmb::Image::Convert(const string &type, string &outType, const char *bufferdata, size_t bufferLength,
-                             [[maybe_unused]] esmb::ArgumentMap arguments, bool *shouldKill) {
+                               [[maybe_unused]] esmb::ArgumentMap arguments, bool *shouldKill) {
   outType = GetArgumentWithFallback<string>(arguments, "outType", outType);
 
   if (type == outType) {
@@ -25,7 +25,8 @@ CmdOutput esmb::Image::Convert(const string &type, string &outType, const char *
     bool inAnimated = type == "webp" || type == "gif";
     bool outAnimated = outType == "webp" || outType == "gif";
 
-    VImage in = VImage::new_from_buffer(bufferdata, bufferLength, "", inAnimated && outAnimated ? options->set("n", -1) : options);
+    VImage in = VImage::new_from_buffer(bufferdata, bufferLength, "",
+                                        inAnimated && outAnimated ? options->set("n", -1) : options);
 
     SetupTimeoutCallback(in, shouldKill);
 
