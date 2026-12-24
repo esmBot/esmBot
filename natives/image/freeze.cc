@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <vips/vips8>
 
+#include "../common/gif.h"
 #include "../common/riff.h"
 #include "common.h"
 
@@ -37,34 +38,22 @@ CmdOutput esmb::Image::Freeze(const string &type, string &outType, const char *b
   int frame = GetArgumentWithFallback<int>(arguments, "frame", -1);
 
   CmdOutput output;
-  size_t dataSize = 0;
+  size_t dataSize = bufferLength;
 
   if (type == "gif") {
-    const char *match = "\x21\xFF\x0BNETSCAPE2.0\x03\x01";
-    const char *descriptor = "\x2C\x00\x00\x00\x00";
-    char *lastPos;
-
-    bool none = true;
-
     if (loop) {
       char *fileData = static_cast<char *>(malloc(bufferLength + 19));
       memcpy(fileData, bufferdata, bufferLength);
-      lastPos = static_cast<char *>(memchr(fileData, '\x2C', bufferLength));
-      while (lastPos != NULL) {
-        if (static_cast<size_t>(bufferLength - (lastPos - fileData)) < 5 || memcmp(lastPos, descriptor, 5) != 0) {
-          lastPos = static_cast<char *>(memchr(lastPos + 1, '\x2C', (bufferLength - (lastPos - fileData)) - 1));
-          continue;
-        }
 
-        memmove(lastPos + 19, lastPos, (bufferLength - (lastPos - fileData)));
-        memcpy(lastPos, match, 16);
-        memcpy(lastPos + 16, "\x00\x00\x00", 3);
+      GIF::Block block;
+      size_t pos = GIF::firstBlock(fileData, bufferLength);
+      if (pos && GIF::readBlock(fileData, bufferLength, pos, block) && !GIF::isNetscape(fileData, block)) {
+        memmove(fileData + block.pos + GIF::NETSCAPE_LEN, fileData + block.pos, bufferLength - block.end);
+        memcpy(fileData + block.pos, "\x21\xFF\x0BNETSCAPE2.0\x03\x01", 16);
+        memset(fileData + block.pos + 16, 0, 3);
 
-        none = false;
         dataSize = bufferLength + 19;
-        break;
       }
-      if (none) dataSize = bufferLength;
 
       output.buf = fileData;
     } else if (frame >= 0 && !loop) {
@@ -73,18 +62,16 @@ CmdOutput esmb::Image::Freeze(const string &type, string &outType, const char *b
     } else {
       char *fileData = static_cast<char *>(malloc(bufferLength));
       memcpy(fileData, bufferdata, bufferLength);
-      lastPos = static_cast<char *>(memchr(fileData, '\x21', bufferLength));
-      while (lastPos != NULL) {
-        if (static_cast<size_t>(bufferLength - (lastPos - fileData)) < 19 || memcmp(lastPos, match, 16) != 0) {
-          lastPos = static_cast<char *>(memchr(lastPos + 1, '\x21', (bufferLength - (lastPos - fileData)) - 1));
-          continue;
-        }
-        memmove(lastPos, lastPos + 19, (bufferLength - (lastPos - fileData)) - 19);
+
+      GIF::Block block;
+      for (size_t pos = GIF::firstBlock(fileData, bufferLength);
+           pos && GIF::readBlock(fileData, bufferLength, pos, block); pos = block.end) {
+        if (!GIF::isNetscape(fileData, block)) continue;
+
+        memmove(fileData + block.pos, fileData + block.pos + GIF::NETSCAPE_LEN, bufferLength - block.end);
         dataSize = bufferLength - 19;
-        none = false;
         break;
       }
-      if (none) dataSize = bufferLength;
 
       output.buf = fileData;
     }
