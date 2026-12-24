@@ -49,8 +49,11 @@ export async function getGatewayData() {
     throw new Error(`Failed to read gateway connection data: ${connectionData.message}`);
   }
 
-  const cpuAmount = availableParallelism();
-  const procAmount = Math.min(connectionData.shards, cpuAmount);
+  const httpInteractions = getEnv("PUBLIC_KEY") && getEnv("INTERACTIONS_PORT");
+  if (httpInteractions) logger.info("HTTP interactions are enabled, running all shards in a single process.");
+
+  const maxProcs = httpInteractions ? 1 : availableParallelism();
+  const procAmount = Math.min(connectionData.shards, maxProcs);
   return {
     procAmount,
     shards: connectionData.shards,
