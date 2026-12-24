@@ -45,6 +45,9 @@ jobs:
 
       - name: Build
         run: pnpm install --frozen-lockfile && pnpm run build
+      - name: Check for undefined symbols
+        if: contains(matrix.platform.key, 'linux')
+        run: LD_BIND_NOW=1 node -e 'require("./build/Release/esmbmedia.node")'
       - name: Type-check commands
         if: matrix.platform.key == 'linux-amd64'
         run: pnpm run build:ts:commands
