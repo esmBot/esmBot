@@ -1,4 +1,4 @@
-import type { AnyInteraction } from "oceanic.js";
+import type { AnyInteractionGateway } from "oceanic.js";
 import Command from "#cmd-classes/command.js";
 import { collectors, commands, messageCommands, userCommands } from "#utils/collections.js";
 import { getString } from "#utils/i18n.js";
@@ -10,35 +10,20 @@ import type { EventParams } from "#utils/types.js";
 /**
  * Runs when a slash command/interaction is executed.
  */
-export default async ({ client, database, res }: EventParams, interaction: AnyInteraction) => {
-  // respond to pings
-  if (interaction.isPingInteraction()) {
-    if (res) {
-      return {
-        type: 1,
-      };
-    }
-    await interaction.pong();
-    return;
-  }
-
+export default async ({ client, database }: EventParams, interaction: AnyInteractionGateway) => {
   // block if client is not ready yet
   if (!client.ready) return;
 
   // handle incoming non-command interactions
   if (interaction.isComponentInteraction() || interaction.isModalSubmitInteraction()) {
     const collector = collectors.get(interaction.message!.id);
-    if (collector) collector.emit("interaction", interaction, res);
+    if (collector) collector.emit("interaction", interaction);
     return;
   }
 
   // block other non-command events
   if (!interaction.isCommandInteraction()) {
     logger.debug(`Received unknown interaction of type ${interaction.type}`);
-    if (res) {
-      res.statusCode = 400;
-      res.end("Unknown interaction type");
-    }
     return;
   }
 
@@ -54,14 +39,10 @@ export default async ({ client, database, res }: EventParams, interaction: AnyIn
   if (!(cmd.prototype instanceof Command)) return;
 
   if (cmd.dbRequired && !database) {
-    const payload = { content: getString("noDatabase", { locale: interaction.locale }), flags: 64 };
-    if (res) {
-      return {
-        type: 4,
-        data: payload,
-      };
-    }
-    await interaction.createMessage(payload);
+    await interaction.createMessage({
+      content: getString("noDatabase", { locale: interaction.locale }),
+      flags: 64,
+    });
     return;
   }
 
@@ -73,5 +54,5 @@ export default async ({ client, database, res }: EventParams, interaction: AnyIn
     logger.log("main", `${invoker.username} (${invoker.id}) ran application command ${cmdName}`);
   }
 
-  await invokeCommand(new cmd(client, database, { type: "application", interaction, res }));
+  await invokeCommand(new cmd(client, database, { type: "application", interaction }));
 };

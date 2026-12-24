@@ -2,13 +2,12 @@ import {
   Constants,
   type CreateMessageOptions,
   type InteractionContent,
-  type Message,
   type MessageActionRow,
   type ModalData,
   type ModalLabel,
   type StringSelectMenu,
 } from "oceanic.js";
-import type Command from "#cmd-classes/command.js";
+import type { default as Command, CommandReply } from "#cmd-classes/command.js";
 import { collectors } from "../utils/collections.ts";
 import logger from "../utils/logger.ts";
 import InteractionCollector from "./awaitinteractions.ts";
@@ -81,23 +80,15 @@ export function PaginationMixin<TBase extends ClassType<Command>>(Base: TBase) {
       return Object.assign(pages[this.page], pages.length > 1 ? this.components : {});
     }
 
-    async finalize(currentPage: Message) {
-      if (!currentPage) return;
+    async finalize(reply?: CommandReply) {
+      if (!reply) return;
       if (this.pages && this.pages.length > 1) {
+        let currentPage = await reply.getMessage();
         const interactionCollector = new InteractionCollector(this.client);
-        interactionCollector.on("interaction", async (interaction, res) => {
+        interactionCollector.on("interaction", async (interaction) => {
           try {
             if (interaction.data.customID !== "jump") {
-              if (res && !res.writableEnded) {
-                res.setHeader("Content-Type", "application/json");
-                res.end(
-                  JSON.stringify({
-                    type: 6,
-                  }),
-                );
-              } else {
-                await interaction.deferUpdate();
-              }
+              await interaction.deferUpdate();
             }
           } catch (e) {
             logger.warn(`Could not defer update, cannot continue further with pagination: ${e}`);
@@ -170,21 +161,7 @@ export function PaginationMixin<TBase extends ClassType<Command>>(Base: TBase) {
                     j++;
                   }
                   try {
-                    if (res && !res.writableEnded) {
-                      res.setHeader("Content-Type", "application/json");
-                      res.end(
-                        JSON.stringify({
-                          type: 9,
-                          data: {
-                            custom_id: jumpModal.customID,
-                            ...jumpModal,
-                            components: this.client.util.componentsToRaw(jumpModal.components),
-                          },
-                        }),
-                      );
-                    } else {
-                      await interaction.createModal(jumpModal);
-                    }
+                    await interaction.createModal(jumpModal);
                   } catch (e) {
                     logger.warn(`Failed to create pagination jump modal: ${e}`);
                   }

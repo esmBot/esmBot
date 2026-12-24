@@ -23,9 +23,9 @@ export async function invokeCommand(command: Command) {
       (command.constructor as typeof Command).ephemeral ||
       command.interaction?.data.options.getBoolean("ephemeral", false);
 
-    let res;
+    let reply;
     if (typeof result === "string") {
-      res = await command.reply(
+      reply = await command.reply(
         { content: result },
         {
           ephemeral,
@@ -33,7 +33,7 @@ export async function invokeCommand(command: Command) {
         },
       );
     } else if (typeof result === "object") {
-      res = await command.reply(result, {
+      reply = await command.reply(result, {
         ephemeral,
         mention: tookLong,
       });
@@ -41,7 +41,7 @@ export async function invokeCommand(command: Command) {
       logger.debug(`Unknown return type for command ${command.cmdName}: ${result} (${typeof result})`);
     }
 
-    await command.finalize(res);
+    await command.finalize(reply);
   } catch (e) {
     const error = e as Error;
     logger.error(

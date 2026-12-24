@@ -22,7 +22,7 @@ import { getEnv } from "#utils/runtime.js";
 import { clean, cleanAlt, cleanFilename, isEmpty } from "#utils/sanitize.js";
 import { upload } from "#utils/tempimages.js";
 import type { CommandFlag, MediaMeta, MediaParams, MediaTypes } from "#utils/types.js";
-import Command from "./command.ts";
+import Command, { type CommandReply } from "./command.ts";
 
 class MediaCommand extends Command {
   params?: object;
@@ -251,9 +251,10 @@ class MediaCommand extends Command {
     }
   }
 
-  async finalize(res?: Message) {
-    if (!this.interaction || !res) return;
-    const attachment = res.attachments.first();
+  async finalize(reply?: CommandReply) {
+    if (!this.interaction || !reply) return;
+    const message = await reply.getMessage();
+    const attachment = message.attachments.first();
     if (attachment) {
       const path = new URL(attachment.proxyURL);
       path.searchParams.set("animated", "true");

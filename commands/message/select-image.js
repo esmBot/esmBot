@@ -39,14 +39,16 @@ class SelectImageCommand extends Command {
   }
 
   /**
-   * @param {Message} [res]
+   * @param {import("#cmd-classes/command.js").CommandReply} [reply]
    */
-  async finalize(res) {
-    if (!res?.components.length || !this.interaction) return;
+  async finalize(reply) {
+    if (!reply || !this.interaction) return;
+    const message = await reply.getMessage();
+    if (!message.components.length) return;
     const pending = pendingCommands.get(this.author.id);
     if (!pending) return;
     pendingCommands.delete(this.author.id);
-    awaitRerun(this.interaction, res, pending);
+    awaitRerun(this.interaction, message, pending);
   }
 
   static ephemeral = true;
