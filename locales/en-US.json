@@ -3,6 +3,7 @@
     "descriptions": {
       "8ball": "Asks the magic 8-ball a question",
       "bird": "Gets a random bird picture",
+      "bunny": "Gets a random rabbit picture",
       "cat": "Gets a random cat picture",
       "dice": "Rolls the dice",
       "dog": "Gets a random dog picture",
@@ -568,6 +569,7 @@
     "names": {
       "8ball": "8ball",
       "bird": "bird",
+      "bunny": "bunny",
       "cat": "cat",
       "dice": "dice",
       "dog": "dog",
@@ -787,6 +789,9 @@
         "ended": "Ended broadcast.",
         "owner": "Only the bot owner can broadcast messages!",
         "started": "Started broadcast."
+      },
+      "bunny": {
+        "error": "I couldn't get a bunny image in time. Maybe try again?"
       },
       "cat": {
         "error": "I couldn't get a cat image in time. Maybe try again?"
