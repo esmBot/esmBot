@@ -63,12 +63,12 @@
   "dependencies": {
     "bufferutil": "^4.2.0",
     "file-type": "^22.3.0",
-    "ipaddr.js": "^2.5.0",
     "node-addon-api": "^8.9.2",
     "oceanic.js": "1.16.0",
     "postgres": "^3.4.9",
     "serialize-error": "^13.1.0",
     "shoukaku": "^4.3.0",
+    "undici": "^8.14.1",
     "winston": "^3.19.0",
     "ws": "^8.23.2"
   },

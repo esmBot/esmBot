@@ -1,8 +1,8 @@
 import { Buffer } from "node:buffer";
-import { lookup } from "node:dns/promises";
 import fs from "node:fs";
-import { fileTypeStream } from "file-type";
-import ipaddr from "ipaddr.js";
+import { BlockList, type IPVersion } from "node:net";
+import { fileTypeStream, type AnyWebReadableByteStreamWithFileType } from "file-type";
+import { Agent, fetch } from "undici";
 import logger from "./logger.ts";
 import MediaConnection from "./mediaConnection.ts";
 import run from "./mediaRunner.ts";
@@ -24,6 +24,23 @@ export const formats = {
 };
 export const connections = new Map<string, MediaConnection>();
 export let servers: ServerConfig[] = [];
+
+const localPrefixes: [string, number, IPVersion][] = [
+  ["10.0.0.0", 8, "ipv4"],
+  ["172.16.0.0", 12, "ipv4"],
+  ["192.168.0.0", 16, "ipv4"],
+  ["127.0.0.0", 8, "ipv4"],
+  ["::1", 128, "ipv6"],
+  ["169.254.0.0", 16, "ipv4"],
+  ["fe80::", 10, "ipv6"],
+  ["fc00::", 7, "ipv6"],
+  ["100.64.0.0", 10, "ipv4"],
+];
+
+const blockList = new BlockList();
+for (const [prefix, bits, type] of localPrefixes) {
+  blockList.addSubnet(prefix, bits, type);
+}
 
 export async function initMediaLib() {
   const { media } = await import("./mediaLib.ts");
@@ -72,51 +89,54 @@ export async function request(
     }
   | undefined
 > {
-  // verify that IP address is valid
+  let size = 0;
+  let stream: AnyWebReadableByteStreamWithFileType;
+  let url: string;
+
   try {
-    const remoteIP = await lookup(media.host);
-    const parsedIP = ipaddr.parse(remoteIP.address);
-    if (parsedIP.range() !== "unicast") return;
+    const res = await fetch(media, {
+      signal: AbortSignal.timeout(15000),
+      // node's built-in fetch currently does not expose the agent/dispatcher class (??)
+      // so we pull in undici for now to use its agent implementation to provide
+      // an IP blocklist
+      // (why isn't this exposed by default, what the hell node)
+      // related PR: https://github.com/nodejs/undici/pull/5660
+      dispatcher: new Agent({
+        connect: {
+          blockList,
+        },
+      }),
+      headers: {
+        "User-Agent": `Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com) esmBot/${getEnv("ESMBOT_VER")}`,
+      },
+    });
+    url = res.url;
+    if (res.status === 429) throw "ratelimit";
+
+    if (res.headers.has("content-range")) {
+      const contentRange = res.headers.get("content-range");
+      if (contentRange) size = Number.parseInt(contentRange.split("/")[1]);
+    } else if (res.headers.has("content-length")) {
+      const contentLength = res.headers.get("content-length");
+      if (contentLength) size = Number.parseInt(contentLength);
+    }
+
+    if (size > 41943040) {
+      // 40 MB
+      throw "large";
+    }
+
+    if (!res.body) return;
+
+    stream = await fileTypeStream(res.body, { sampleSize: 1024 });
   } catch (e) {
-    const err = e as Error;
-    if ("code" in err && err.code === "ENOTFOUND") return;
+    if (e instanceof TypeError && e.cause) {
+      const cause = e.cause as Error;
+      if ("code" in cause && cause.code === "ERR_IP_BLOCKED") return;
+    }
     throw e;
   }
 
-  let size = 0;
-
-  const res = await fetch(media, {
-    signal: AbortSignal.timeout(15000),
-    headers: {
-      "User-Agent": `Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com) esmBot/${getEnv("ESMBOT_VER")}`,
-    },
-  });
-  const url = res.url;
-  if (res.status === 429) throw "ratelimit";
-
-  if (res.redirected) {
-    const redirectHost = new URL(res.url).host;
-    const remoteIP = await lookup(redirectHost);
-    const parsedIP = ipaddr.parse(remoteIP.address);
-    if (parsedIP.range() !== "unicast") return;
-  }
-
-  if (res.headers.has("content-range")) {
-    const contentRange = res.headers.get("content-range");
-    if (contentRange) size = Number.parseInt(contentRange.split("/")[1]);
-  } else if (res.headers.has("content-length")) {
-    const contentLength = res.headers.get("content-length");
-    if (contentLength) size = Number.parseInt(contentLength);
-  }
-
-  if (size > 41943040) {
-    // 40 MB
-    throw "large";
-  }
-
-  if (!res.body) return;
-
-  const stream = await fileTypeStream(res.body, { sampleSize: 1024 });
   if (!stream.fileType?.mime) {
     await stream.cancel();
     return;
@@ -170,7 +190,7 @@ export async function request(
   return { buf, ext, url, type, mediaType };
 }
 
-function connect(server: string, auth: string | undefined, name: string | undefined, tls?: boolean) {
+function connect(server: string, auth?: string, name?: string, tls?: boolean) {
   const connection = new MediaConnection(server, auth, name, tls);
   connections.set(server, connection);
 }
