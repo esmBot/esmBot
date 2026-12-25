@@ -48,7 +48,7 @@ CmdOutput esmb::Image::Freeze(const string &type, string &outType, const char *b
       GIF::Block block;
       size_t pos = GIF::firstBlock(fileData, bufferLength);
       if (pos && GIF::readBlock(fileData, bufferLength, pos, block) && !GIF::isNetscape(fileData, block)) {
-        memmove(fileData + block.pos + GIF::NETSCAPE_LEN, fileData + block.pos, bufferLength - block.end);
+        memmove(fileData + block.pos + GIF::NETSCAPE_LEN, fileData + block.pos, bufferLength - block.pos);
         memcpy(fileData + block.pos, "\x21\xFF\x0BNETSCAPE2.0\x03\x01", 16);
         memset(fileData + block.pos + 16, 0, 3);
 
