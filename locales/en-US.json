@@ -50,7 +50,7 @@
       "flop": "Flips an image",
       "freeze": "Makes an image sequence only play once",
       "gamexplain": "Makes a GameXplain thumbnail from an image",
-      "gif": "Converts an image into a GIF",
+      "gif": "Converts an image into a GIF (deprecated, use /convert gif)",
       "globe": "Spins an image",
       "grayscale": "Adds a grayscale filter",
       "haah": "Mirrors the left side of an image onto the right",
