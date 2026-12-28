@@ -31,7 +31,7 @@ export function rerunButton(name: string, locale: string): InteractionContent["c
 export function awaitRerun(interaction: CommandInteraction, message: Message, command: Command) {
   const collector = new InteractionCollector(interaction.client);
   let clicked = false;
-  collector.on("interaction", async (click) => {
+  collector.on("interaction", async (click, res) => {
     if (clicked || click.data.customID !== "rerun") return;
     clicked = true;
     collector.stop();
@@ -40,9 +40,8 @@ export function awaitRerun(interaction: CommandInteraction, message: Message, co
         content: getString("image.rerunning", { locale: click.locale, params: { command: command.cmdName } }),
         components: [],
       };
-      if (command.res && !command.res.writableEnded) {
-        command.res.setHeader("Content-Type", "application/json");
-        command.res.end(
+      if (res) {
+        res.setHeader("Content-Type", "application/json").end(
           JSON.stringify({
             type: 7,
             data,
